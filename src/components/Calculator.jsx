@@ -1,24 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { useExchangeRate } from '../hooks/useExchangeRate'
+import { COUNTRIES, formatNumber } from '../utils/currencies'
 
-const COUNTRIES = [
-  { name: 'Colombia', currency: 'COP' },
-  { name: 'México', currency: 'MXN' },
-  { name: 'Perú', currency: 'PEN' },
-  { name: 'Argentina', currency: 'ARS' },
-  { name: 'Brasil', currency: 'BRL' },
-  { name: 'Chile', currency: 'CLP' },
-  { name: 'República Dominicana', currency: 'DOP' }
-]
-
+// Comisión inventada para la demo
 const FEE = 1.99
 
-function Calculator() {
+function Calculator({ currency, onCurrencyChange, rate, loading, error }) {
   const [amount, setAmount] = useState('100')
-  const [currency, setCurrency] = useState('COP')
-  const { rate, loading, error } = useExchangeRate(currency)
   const { user } = useAuth()
   const navigate = useNavigate()
 
@@ -46,7 +35,7 @@ function Calculator() {
 
       <label className='field'>
         ¿A dónde?
-        <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+        <select value={currency} onChange={(e) => onCurrencyChange(e.target.value)}>
           {COUNTRIES.map((country) => (
             <option key={country.currency} value={country.currency}>
               {country.name} ({country.currency})
@@ -60,11 +49,11 @@ function Calculator() {
         {error && <p className='error'>No pudimos obtener el tipo de cambio.</p>}
         {rate && valid && (
           <>
-            <p>Tipo de referencia: 1 EUR = {rate.toLocaleString('es-ES')} {currency}</p>
+            <p>Tipo de referencia: 1 EUR = {formatNumber(rate)} {currency}</p>
             <p>Comisión: {FEE.toLocaleString('es-ES')} EUR</p>
-            <p>Total a pagar: {(value + FEE).toLocaleString('es-ES', { maximumFractionDigits: 2 })} EUR</p>
+            <p>Total a pagar: {formatNumber(value + FEE)} EUR</p>
             <p className='result'>
-              Reciben: {(value * rate).toLocaleString('es-ES', { maximumFractionDigits: 2 })} {currency}
+              Reciben: {formatNumber(value * rate)} {currency}
             </p>
           </>
         )}

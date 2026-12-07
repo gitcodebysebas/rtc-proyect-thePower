@@ -1,0 +1,12 @@
+.about h2 { margin-top: 1rem; }
+.about-box { background: #fff; padding: 1rem; border: 1px solid #e1e8e6; border-radius: 12px; }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; position: relative; }
+.timeline::before { content: ''; position: absolute; top: 1.25rem; left: 16%; right: 16%; height: 2px; background: #cfdcd6; }
+.timeline li { display: flex; justify-content: center; position: relative; }
+.timeline button { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0; background: none; border: none; color: #1c2b2a; font-size: 0.95rem; }
+.timeline span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; border: 2px solid #3a6b50; font-weight: 700; }
+.timeline button[aria-pressed='true'] { font-weight: 700; }
+.timeline button[aria-pressed='true'] span { background: #3a6b50; color: #fff; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 0.5rem; }
+.about-cta { margin-top: 1rem; padding: 0.8rem; text-align: center; text-decoration: none; border-radius: 8px; background: #3a6b50; color: #fff; }
