@@ -1,9 +1,11 @@
 import { NavLink } from 'react-router-dom'
+import logo from '../assets/logo.jpg'
 
 function Navbar() {
   return (
     <header className='navbar'>
       <NavLink to='/' className='logo'>
+      <img src={logo} alt='' />
         Send2Latam
       </NavLink>
       <nav>

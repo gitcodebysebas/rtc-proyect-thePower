@@ -5,6 +5,7 @@ import About from './pages/About'
 import Transfers from './pages/Transfers'
 import Register from './pages/Register'
 import Login from './pages/Login'
+import Send from './pages/Send'
 import './App.css'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path='/mis-envios' element={<Transfers />} />
           <Route path='/registro' element={<Register />} />
           <Route path='/login' element={<Login />} />
+          <Route path='/enviar' element={<Send />} />
           <Route path='*' element={<Home />} />
         </Routes>
       </main>

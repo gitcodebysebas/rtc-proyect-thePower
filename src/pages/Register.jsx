@@ -14,7 +14,7 @@ function Register() {
 
   const onSubmit = async (data) => {
     await createAccount(data)
-    navigate('/mis-envios')
+    navigate('/enviar')
   }
 
   return (

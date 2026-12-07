@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { COUNTRIES, formatNumber } from '../utils/currencies'
+import { saveOrder } from '../utils/storage'
 
 // Comisión inventada para la demo
 const FEE = 1.99
@@ -14,10 +15,16 @@ function Calculator({ currency, onCurrencyChange, rate, loading, error }) {
   const value = Number(amount)
   const valid = value > 0
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    navigate(user ? '/mis-envios' : '/registro')
-  }
+const handleSubmit = (e) => {
+  e.preventDefault()
+  saveOrder({
+    amount: value,
+    total: value + FEE,
+    received: value * rate,
+    currency
+  })
+  navigate(user ? '/enviar' : '/registro')
+}
 
   return (
     <form className='card' onSubmit={handleSubmit}>
@@ -59,7 +66,7 @@ function Calculator({ currency, onCurrencyChange, rate, loading, error }) {
         )}
       </div>
 
-      <button type='submit'>Enviar dinero</button>
+      <button type='submit' disabled={!rate}>Enviar dinero</button>
     </form>
   )
 }

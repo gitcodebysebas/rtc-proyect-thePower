@@ -15,7 +15,7 @@ function Login() {
 
   const onSubmit = async (data) => {
     if (await login(data)) {
-      navigate('/mis-envios')
+      navigate('/enviar')
     } else {
       setError('root', { message: 'Correo o clave incorrectos' })
     }
